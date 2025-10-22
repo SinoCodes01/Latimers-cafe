@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+
+/*Global Theme Variables */
+:root {
+  /* Fonts */
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: 'Playfair Display', serif;
+
+  /* Brand colors */
+  --color-seafood-light: #6ec1e4;
+  --color-seafood-medium: #008cba;
+  --color-seafood-dark: #005f80;
+
+  color-scheme: light dark;
+}
+
+/* Base Styles */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans text-gray-800 bg-white dark:bg-gray-900 dark:text-gray-100;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif text-gray-900 dark:text-white;
+  }
+}
+
+/*Custom Components*/
+@layer components {
+  .btn-primary {
+    @apply bg-(--color-seafood-medium) hover:bg-(--color-seafood-dark) text-white font-semibold py-3 px-6 rounded-lg transition duration-300;
+  }
+
+  .btn-secondary {
+    @apply border border-(--color-seafood-medium) text-(--color-seafood-medium) hover:bg-(--color-seafood-medium) hover:text-white font-semibold py-3 px-6 rounded-lg transition duration-300;
+  }
+
+  .section-padding {
+    @apply py-16 px-4 md:px-8;
+  }
+
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4;
+  }
+}
+
+/*Utility Enhancements */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
